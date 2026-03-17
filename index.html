@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องคิดเลขแบบง่ายๆ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="calculator">
+        <input type="text" id="display" readonly>
+        <div class="buttons">
+            <button>7</button>
+            <button>8</button>
+            <button>9</button>
+            <button>+</button>
+            <button>4</button>
+            <button>5</button>
+            <button>6</button>
+            <button>-</button>
+            <button>1</button>
+            <button>2</button>
+            <button>3</button>
+            <button>*</button>
+            <button>0</button>
+            <button>.</button>
+            <button>=</button>
+            <button>/</button>
+            <button>C</button>
+        </div>
+    </div>
+    <script>
+        let display = document.getElementById('display');
+        let currentInput = '';
+        let operator = '';
+        let previousInput = '';
+
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', () => {
+                let value = button.textContent;
+                if ((value >= '0' && value <= '9') || value === '.') {
+                    currentInput += value;
+                    display.value = currentInput;
+                } else if (value === 'C') {
+                    currentInput = '';
+                    operator = '';
+                    previousInput = '';
+                    display.value = '';
+                } else if (value === '=') {
+                    if (operator && previousInput && currentInput) {
+                        let result = eval(previousInput + operator + currentInput);
+                        display.value = result;
+                        currentInput = result.toString();
+                        operator = '';
+                        previousInput = '';
+                    }
+                } else {
+                    if (currentInput) {
+                        operator = value;
+                        previousInput = currentInput;
+                        currentInput = '';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
